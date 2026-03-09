@@ -1,42 +1,27 @@
 import React, { Component } from 'react'
-// function App() {
-//   // return <div>Hello, world!!</div>;
-//   // const dom = <h1>Hi!</h1>;
-  
-//   // const greeting = "Hi, Tom!"
-//   // const dom = <h1>{greeting}</h1>;
-//   // return dom;
 
-//   // return <input type="text" onClick={() => {console.log("I am clicked!")}} />;
-//   // return <input type="text" onChange={() => {console.log("I am changing!")}} />;
-
-//   return (
-//       <React.Fragment>
-//           <label htmlFor='bar'>bar</label>
-//           <input type="text" onChange={() => {console.log("I am changing!")}} />;
-//       </React.Fragment>
-//   )
 const App = () => {
+  const profiles = [
+    {name:"Taro", age:10},
+    {name:"Hanako", age:5},
+    {name:"Noname"}
+  ];
   return (
     <div>
-      <Cat />
-      <Cat />
-      <Cat />
-      <Cat />
-      <Cat />
+        {profiles.map((profiles, index) => (
+          <User name={profiles.name} age={profiles.age} key={index}/>
+        ))}
     </div>
-  )
-}
-const Cat = () => {
-  return <div>Meow!</div>
+  );
+};
+const User = ({ name, age = 1 }) => {
+  return <div>Hi, I am {name}, and {age} years Old!</div>
 
 }
 
-  // return React.createElement(
-  //   "h1",
-  //   null,
-  //   "Hello,world!x2"
-  // );
+// つかえない
+// User.defaultProps = {
+//   age: 1
 // }
 
 export default App;
